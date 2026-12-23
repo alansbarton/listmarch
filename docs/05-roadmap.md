@@ -12,7 +12,8 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [ ] Monorepo: pnpm workspaces, Turborepo, base tsconfig, ESLint, Prettier, EditorConfig
 - [ ] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
 - [ ] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
-- [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them)
+- [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them): only
+      `GameSystem`, `DataVersion` and `Catalogue`
 - [ ] `apps/web`: Next.js + Tailwind + shadcn/ui shell with a home page that calls `/health`
 - [ ] Error foundations (see 07): shared `AppError` and error shape, Fastify global error handler,
       request IDs, `/health` + `/health/ready`, Next.js error boundaries, Sentry on web and API,
@@ -25,47 +26,65 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 
 ## Phase 1 — MVP list builder
 
-Goal: build, validate and save a list on the device with the sample game data. No account needed.
+Goal: build, validate and save a list on the device with the sample game data, on a live site. No
+account needed.
 
-- [ ] Sample game data (original) + seed script
-- [ ] Schema: factions, units and options belong to a data version, with stable keys
-- [ ] API: game systems, factions, units (read-only)
-- [ ] Rules engine: points, unit caps, unique units, required roles
+- [ ] Catalogue and list Zod schemas in `packages/shared` (see 04 and ADR-0012)
+- [ ] Sample game data (original) as catalogue files, including nested options + seed script that
+      validates them
+- [ ] API: game systems, catalogues (read-only)
+- [ ] Rules engine: points, unit caps, unique units, army limits, nested options
 - [ ] Builder UI: unit browser with search and role filters, roster panel, points bar, inline errors
 - [ ] Guest mode: save, open and delete lists in browser storage
+- [ ] Reorder units in a list
 - [ ] Text export
 - [ ] Playwright E2E: create list → add units → see error → fix → save
 - [ ] Accessibility pass (keyboard, screen-reader labels, contrast)
 - [ ] Error paths: friendly messages, a full or blocked browser storage never loses the open list,
       error-case tests for every route
+- [ ] Choose hosting and set the monthly ceiling
+- [ ] Production environment, managed Postgres with backups (your setup), deploy pipeline from `main`
+- [ ] Uptime monitor with alerts; Sentry release tracking
+- [ ] Short privacy notice (covers Sentry), "unofficial" disclaimer and contact address
 
 ## Phase 2 — Accounts, sharing, real data
 
-- [ ] Auth (email + one OAuth provider); migrate guest lists into the account on sign-up
+- [ ] Auth (email + one OAuth provider), invite-only sign-up (ADR-0011); migrate guest lists into the
+      account on sign-up
 - [ ] API: rosters (CRUD) for signed-in users, with tests that one user cannot read or change another's
 - [ ] A failed save to the server keeps the list locally and offers retry
-- [ ] Share links with a server-rendered read-only page and an Open Graph preview image
+- [ ] Revocable share links with a read-only page for signed-in users and a generic link preview
+      (ADR-0010); after signing in, the user returns to the shared list
+- [ ] Tests that signed-out visitors and revoked links cannot read a shared list
 - [ ] Duplicate list; list history
-- [ ] `packages/data-import`: in-browser BattleScribe converter + import UI; on-device storage;
-      snapshot saving for imported lists
-- [ ] Import safety tests: oversized file, zip bomb, malformed XML, storage full, unsupported version
+- [ ] Rules engine: effects and resources, with sample data that uses each kind; "Not fully checked"
+      status
+- [ ] `packages/data-import`: in-browser BattleScribe converter (XML and JSON) + import UI that takes
+      several files and names missing ones; on-device storage; snapshot saving for imported lists
+- [ ] Compare converted points and limits with known lists, on Alan's machine only; no real data in the
+      repo or CI
+- [ ] Import safety tests: oversized file, zip bomb, malformed XML or JSON, circular links,
+      storage full, unsupported version
 - [ ] Test that the API receives only the list snapshot, and Sentry and analytics receive no imported
       content
 - [ ] Update a list to a newer data version, showing what changed first
 - [ ] Rate limiting, audit of auth flows
+- [ ] Before accounts go live: full privacy policy and terms; documented restore drill
+- [ ] Before imports go live: review the publisher's current IP policy, document the takedown process,
+      and make import possible to switch off by config
 
-## Phase 3 — Go live
+## Phase 3 — Harden and grow
 
-- [ ] Staging + production environments; deploy pipeline from `main`
-- [ ] Managed Postgres with backups (your setup); documented restore drill
-- [ ] Uptime monitoring, scheduled synthetic Playwright checks against production, alert rules and
-      channels, Sentry release tracking + post-deploy smoke test (see 07)
+Goal: ready for people beyond the first group of friends.
+
+- [ ] Staging environment
+- [ ] Scheduled synthetic Playwright checks against production, full alert rules and channels,
+      post-deploy smoke test (see 07)
 - [ ] `docs/runbook.md`; fire drill on staging to prove alerts reach you
 - [ ] Basic privacy-friendly analytics
 - [ ] PWA: installable, works offline for saved lists
-- [ ] Privacy policy, terms, "unofficial" disclaimer, takedown contact
 - [ ] Performance budget and Lighthouse checks in CI
-- [ ] Review the publisher's current IP policy before launch; import can be switched off by config
+- [ ] Review the publisher's IP policy again before promoting the site more widely
 
 ## Phase 4 — Mobile app
 

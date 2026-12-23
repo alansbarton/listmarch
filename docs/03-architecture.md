@@ -1,6 +1,6 @@
 # Architecture
 
-> Status: proposed · Last updated: 2026-12-21
+> Status: proposed · Last updated: 2026-12-23
 
 ## System overview
 
@@ -47,7 +47,7 @@ listmarch/
 │   ├── api/              # Fastify API (routes, services, Prisma)
 │   │   ├── prisma/       # schema.prisma, migrations, seed
 │   │   └── src/
-│   │       ├── modules/  # one folder per feature: rosters/, factions/, auth/
+│   │       ├── modules/  # one folder per feature: rosters/, catalogues/, auth/
 │   │       │   └── rosters/
 │   │       │       ├── rosters.routes.ts      # HTTP layer
 │   │       │       ├── rosters.service.ts     # business logic
@@ -79,11 +79,13 @@ layer is a typed, testable module.
 ## API design
 
 - REST + JSON, versioned under `/api/v1`
-- Resources: `game-systems`, `factions`, `units`, `rosters`, `rosters/:id/share`, `auth/*`
-- Errors use one consistent shape: `{ error: { code, message, details? } }`
+- Resources: `game-systems`, `catalogues`, `rosters`, `rosters/:id/share`, `auth/*`
+- A catalogue holds a whole faction, units included, and is fetched in one request. The list endpoint
+  returns only keys and names. See ADR-0012
+- Errors use one consistent shape: `{ error: { code, message, details?, requestId } }`
 - Phase 1 exposes game data only, and it is read-only. `rosters` and `auth` arrive together in Phase 2
 - Every `rosters` endpoint requires a signed-in user and only touches that user's rosters. The one
-  public read is a shared list, looked up by its share link
+  exception is a shared list: any signed-in user with its share link can read it
 - Game data is read for a specific data version; the latest is the default
 - OpenAPI spec generated from the Zod schemas; docs served at `/docs`
 - Pagination on list endpoints (cursor-based)
@@ -96,8 +98,8 @@ Scale as needed, not in advance. Record each step as an ADR when you take it.
 | --- | --- | --- |
 | 1. Launch | none | One API instance, managed Postgres, CDN for the web app |
 | 2. Growth | API CPU or latency rises | **Stateless API** (sessions in DB/cookies) → run 2+ instances behind a load balancer |
-| 3. Read-heavy | Game data reads dominate | Cache faction/unit data (HTTP cache headers, then Redis); it rarely changes |
-| 4. Shared lists go viral | Many anonymous reads | Server-render and cache public list pages at the CDN edge |
+| 3. Read-heavy | Game data reads dominate | Cache catalogues (HTTP cache headers, then Redis); a published one never changes |
+| 4. Public sharing, if ever allowed | Many anonymous reads | Needs a new ADR (see ADR-0010); then cache public list pages at the CDN edge |
 | 5. Big | DB load | Read replicas, connection pooling (PgBouncer / provider pooler), indexes found with query monitoring |
 
 Things built in from day one so scaling stays possible:
@@ -119,8 +121,14 @@ Things built in from day one so scaling stays possible:
 | staging | Preview before release | Separate managed DB, seeded data |
 | production | Live site | Managed Postgres with automated backups |
 
+Production goes live at the end of Phase 1; staging follows in Phase 3. See ADR-0009.
+
 You run migrations against staging and production yourself (`prisma migrate deploy`). CI only
 checks that migrations apply cleanly to a fresh database.
+
+**Deploy order.** Merging to `main` deploys the code automatically, so run a PR's migration before
+merging it. The migration must also work with the code that is already live: add new columns first, and
+remove old ones in a later PR.
 
 ## Security baseline
 

@@ -1,6 +1,6 @@
 # ADR-0006: Private, on-device BattleScribe imports
 
-- Status: accepted
+- Status: accepted; file types extended by ADR-0012
 - Date: 2026-12-21
 
 ## Context

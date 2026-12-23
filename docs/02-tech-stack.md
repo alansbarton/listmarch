@@ -1,7 +1,7 @@
 # Tech stack
 
 > Status: proposed. Confirm each row, then record final choices as ADRs in `docs/adr/`.
-> Versions checked 2026-12-21. Re-check before installing.
+> Versions checked 2026-12-23. Re-check before installing.
 
 ## Summary
 
@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | Language | **TypeScript** (strict) everywhere | One language front to back; most in-demand JS skill |
 | Monorepo | **pnpm workspaces + Turborepo** | Share code between web, API and mobile; fast cached builds |
-| Web app | **Next.js (App Router) + React** | Most-requested React framework in job listings; server rendering for shareable list pages and SEO |
+| Web app | **Next.js (App Router) + React** | Most-requested React framework in job listings; server rendering for fast public pages and SEO |
 | Styling / UI | **Tailwind CSS + shadcn/ui** (Radix primitives) | Fast, consistent, accessible components you own |
 | Client data | **TanStack Query** | Caching, retries and optimistic updates for API calls |
 | API | **Fastify** (Node.js) | Fast, typed, plugin-based; lighter to learn than NestJS |
@@ -50,17 +50,17 @@ Next.js can do server logic itself, but a **standalone API**:
 - **Drizzle:** SQL-like TypeScript and very popular, but you need to be comfortable reading SQL in
   TS form. A fine alternative.
 
-## Version notes (as of 2026-12-21)
+## Version notes (as of 2026-12-23)
 
 - **TypeScript 7** (the new compiler) is out, but `typescript-eslint` currently supports
-  only `<6.1`. **Pin TypeScript 6.x** until linting catches up.
-- **Prisma:** npm's `latest` tag currently points to an **8.0 release candidate** with breaking
-  changes (no `prisma generate`). **Pin Prisma 7.x** (`prisma@7` / `@prisma/client@7`), which uses
+  only `<6.1`. **Pin TypeScript 6.0.x** until linting catches up.
+- **Prisma:** **8.0 is now stable**, with breaking changes. npm's `latest` tag is 8.x for `prisma`
+  but still 7.x for `@prisma/client`, so an unpinned install mixes versions. **Pin Prisma 7.x** (`prisma@7` / `@prisma/client@7`), which uses
   `prisma.config.ts` and the `@prisma/adapter-pg` driver adapter.
-- Node.js **22 LTS** or newer.
+- Node.js **24 LTS** or newer. Node 22 reaches end of life on 2027-04-30.
 - When following tutorials, check they match these major versions. Many online guides are older.
 
-## Hosting (decide in Phase 3)
+## Hosting (decide before the Phase 1 deployment)
 
 | Piece | Options |
 | --- | --- |

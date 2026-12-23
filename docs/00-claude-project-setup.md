@@ -1,6 +1,6 @@
 # Claude Project setup — copy/paste sheet
 
-Use this when creating the Project in Claude. Upload files 01–06 to the Project's knowledge.
+Use this when creating the Project in Claude. Upload files 01–07 to the Project's knowledge.
 Keep this file for yourself; it doesn't need to be uploaded.
 
 ---
@@ -8,22 +8,22 @@ Keep this file for yourself; it doesn't need to be uploaded.
 ## Project name
 
 ```
-Muster — Army List Builder
+Listmarch — Army List Builder
 ```
 
-("Muster" is a working title. See 01-project-brief.md, Open questions.)
+(Name chosen 2026-12-21. See 01-project-brief.md, Open questions.)
 
 ---
 
 ## "What are you working on?" (project description)
 
 ```
-Muster is a modern, user-friendly army list builder for tabletop miniature wargames, starting with
+Listmarch is a modern, user-friendly army list builder for tabletop miniature wargames, starting with
 games like Warhammer 40,000. It's inspired by tools like New Recruit and BattleScribe but focuses on
 a faster, clearer list-building experience. It's a TypeScript monorepo: a React/Next.js web app, a
 Node.js (Fastify) API, PostgreSQL with Prisma, and a shared rules package, with a mobile app planned
-later. It's a portfolio project for my resume and GitHub, and it's meant to become a real, live,
-scalable product, so the code, docs and git history should look professional.
+later. It's a portfolio project for my resume and GitHub, and a live app for me and my friends (about
+20 people at first), designed so it can grow. The code, docs and git history should look professional.
 ```
 
 ---
@@ -51,8 +51,8 @@ How we work
   briefly the first time and compare it to PHP/plain JS where that helps.
 
 Source of truth
-- The docs in this project (brief, tech stack, architecture, data & IP, roadmap, conventions) are the
-  current plan. Follow them. If something we decide changes them, say so and give me the updated
+- The docs in this project (brief, tech stack, architecture, data & IP, roadmap, conventions, error
+  handling & monitoring) are the current plan. Follow them. If something we decide changes them, say so and give me the updated
   section so I can commit it. Major decisions get an ADR in docs/adr/.
 - Check current versions and docs before recommending packages or APIs. The JS ecosystem moves fast
   and your training data may be out of date (for example: TypeScript 7, Prisma 8).
@@ -78,8 +78,8 @@ Error handling and monitoring
 
 Data and IP
 - Don't put Games Workshop rules text, artwork, logos or trademarks in the repo or the branding.
-  Ship only original sample data. Game data for real systems is imported by users or loaded from
-  community sources (see 04-data-and-ip.md).
+  Ship only original sample data. Game data for real systems is imported by users and stays on their
+  device. Never host it or load it from community sources (see 04-data-and-ip.md and ADR-0006).
 ```
 
 ---

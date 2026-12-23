@@ -40,9 +40,9 @@ Since Listmarch will be **public and live**, design to keep risk low from day on
 There is no auto-sync from community repositories.
 
 Keep Listmarch's internal format **simpler than BattleScribe's**. The converter absorbs the complexity,
-so the rules engine and UI stay clean.
+so the rules engine and UI stay clean. It accepts the XML files and their JSON form.
 
-**Import safety.** Limit file size and unzipped size, disable external entities in the XML parser,
+**Import safety.** Limit file size, unzipped size, nesting depth and the number of converted items, disable external entities in the XML parser,
 convert in a Web Worker (a background thread in the browser) so the page stays responsive, and
 validate the result with Zod before saving it. A failed import leaves existing data unchanged and
 names the file and the problem. Error reports carry an error code, never file contents.
@@ -51,60 +51,203 @@ names the file and the problem. Error reports carry an error code, never file co
 user picked: unit names, sizes, options and points. A share link shows only that snapshot. Opening the
 list for editing on another device needs the same files imported there.
 
-## Domain model (first draft)
+Shared lists are for friends, not for publishing. Opening a share link requires signing in, and accounts
+are invite-only at first. Links are hard to guess and revocable, and link previews never show list
+content. Listmarch has no public gallery of lists. See ADR-0010 and ADR-0011.
+
+## Domain model
+
+Game data is stored as one JSON document per faction, called a **catalogue**. Built-in and imported
+catalogues use the same format. Users, lists, invites and share links are normal tables. See ADR-0012.
 
 ```mermaid
 erDiagram
-  USER ||--o{ ROSTER : owns
   GAME_SYSTEM ||--o{ DATA_VERSION : "published as"
-  DATA_VERSION ||--o{ FACTION : contains
-  FACTION ||--o{ UNIT : has
-  UNIT ||--o{ UNIT_OPTION : "sizes / wargear"
-  ROSTER }o--o| FACTION : uses
-  ROSTER ||--o{ ROSTER_ENTRY : contains
-  ROSTER_ENTRY }o--|| UNIT : "is a"
-  ROSTER_ENTRY ||--o{ ENTRY_SELECTION : "chosen options"
-  ROSTER ||--o| SHARE_LINK : "shared via"
+  DATA_VERSION ||--o{ CATALOGUE : contains
+  USER ||--o{ ROSTER : owns
+  USER |o--o{ INVITE : "signs up with"
+  ROSTER }o--o| CATALOGUE : "built from"
+  ROSTER ||--o{ SHARE_LINK : "shared via"
 ```
 
-| Entity | Key fields | Notes |
-| --- | --- | --- |
-| GameSystem | id, name, slug | Generic, e.g. "Sample Skirmish" |
-| DataVersion | id, gameSystemId, version, importedAt, source | Points change often. A published version is never edited; an update is a new version |
-| Faction | id, dataVersionId, key, name | Belongs to one data version, so its units and options do too |
-| Unit | id, factionId, key, name, role, isUnique, maxPerRoster | Role drives composition rules |
-| UnitOption | id, unitId, key, kind (size / wargear / upgrade), label, points, constraints (JSON) | |
-| Roster | id, userId, factionId, name, pointsLimit, timestamps | Server rosters always have an owner. Its faction identifies the data version |
-| RosterEntry | id, rosterId, unitId, position | |
-| EntrySelection | id, entryId, unitOptionId, quantity | |
-| ShareLink | id, rosterId, slug, createdAt, revokedAt? | Read-only public view |
+| Table | Key fields | Phase | Notes |
+| --- | --- | --- | --- |
+| GameSystem | id, key, name | 0 | Generic, e.g. "Sample Skirmish" |
+| DataVersion | id, gameSystemId, version, publishedAt? | 0 | A published version is never edited; an update is a new version |
+| Catalogue | id, dataVersionId, key, name, `content` (JSON) | 0 | One faction. `key` is unique within its data version |
+| User | set by the auth library | 2 | Plus the library's own tables |
+| Invite | id, codeHash, expiresAt, revokedAt?, usedAt?, usedById? | 2 | See ADR-0011 |
+| Roster | id, userId, source, catalogueId?, importedDataHash?, name, pointsLimit, `content` (JSON), timestamps | 2 | Always has an owner |
+| ShareLink | id, rosterId, slug, createdAt, revokedAt? | 2 | Read-only view for signed-in users with the link. The slug is long and random |
 
-**Data versions.** Each version has its own copy of the factions, units and options, so a points update
-never changes a saved list. `key` is a stable name, such as `river-guard`, that stays the same across
-versions. When a newer version exists, the user can choose to update a list: units and options are
-matched by `key`, and the user sees what changed before accepting. `key` is unique within its parent.
+`Roster.source` is `built_in` or `imported`. An imported list has no `catalogueId`, because its catalogue
+is not in the database. It has `importedDataHash` instead, a fingerprint that tells whether this device
+has the same data.
+
+### Catalogue format
+
+The Zod schemas in `packages/shared` will be the source of truth. This is the intended shape:
+
+```ts
+type Catalogue = {
+  formatVersion: 1;
+  key: string;
+  name: string;
+  tags: { key: string; name: string }[];   // "Character", "Battleline"
+  resources?: Resource[];                  // army budgets other than points
+  armyOptions?: Group[];                   // choices for the whole army, e.g. a detachment
+  armyLimits: Limit[];                     // e.g. at least 1 Character
+  units: Unit[];
+};
+
+type Resource = { key: string; name: string; max?: number };
+type Limit = { count: Count; min?: number; max?: number; effects?: Effect[] };
+                                         // effects here change this limit
+
+type Item = {
+  key: string;
+  name: string;
+  points: number;
+  costs?: Record<string, number>;          // resource key -> amount
+  tags?: string[];
+  groups?: Group[];                        // options, which can hold more options
+  limits?: Limit[];                        // wider limits, e.g. one of this option per army
+  hidden?: boolean;                        // an effect can make it available
+  effects?: Effect[];
+  unchecked?: ("points" | "limits")[];     // the converter could not translate a rule
+};
+
+type Unit = Item & { maxPerArmy?: number };              // 1 = unique
+type Choice = Item & { min?: number; max?: number; default?: number };
+
+type Group = {                             // "Unit size", "Weapon"
+  key: string;
+  name: string;
+  min?: number;                            // min 1 and max 1 = pick exactly one
+  max?: number;
+  hidden?: boolean;
+  choices: Choice[];
+  groups?: Group[];
+  effects?: Effect[];
+};
+```
+
+**Effects** cover every conditional rule with one mechanism: *when a count reaches a number, change a
+value*.
+
+```ts
+type Count = {
+  of: "item" | "tag" | "resource";
+  key: string;
+  within: "self" | "parent" | "unit" | "army" | { ancestor: string };  // key of an item or group above
+};
+
+type Condition =
+  | { count: Count; op: "atLeast" | "atMost" | "equal"; value: number }
+  | { copyNumberAtLeast: number }          // this is the 3rd or later copy of the unit
+  | { all: Condition[] }
+  | { any: Condition[] };
+
+type Effect = { when?: Condition; per?: Count } & (   // per = apply once for each one counted
+  | { change: "points" | "min" | "max"; op: "set" | "add" | "multiply"; value: number }
+  | { change: "cost"; resource: string; op: "set" | "add" | "multiply"; value: number }
+  | { change: "hidden"; value: boolean }
+  | { change: "tag"; op: "add" | "remove"; tag: string }
+  | { change: "invalid" }                  // this combination is not allowed
+);
+```
+
+Examples: "10 models cost 180 points instead of 90" is a `points` effect counting models within the unit.
+"From the third copy, each costs 10 more" is a `points` effect with `copyNumberAtLeast: 3`.
+
+- Effects apply in order. Conditions that depend on each other must not loop, so the engine works out
+  tags first, then visibility, then limits, points and costs.
+- Copy number follows the order of units in the list, so reordering can move an extra cost from one unit
+  to another. The list total stays the same if every copy has the same options.
+- `invalid` carries no text. The engine writes the message, so no imported rules text is kept.
+- `min` and `max` on a unit's effects refer to its copies in the army.
+
+### List content
+
+Guest and account lists use the same shape:
+
+```ts
+type RosterContent = {
+  formatVersion: 1;
+  armySelections: Selection[];
+  entries: { id: string; unitKey: string; name: string; points: number; selections: Selection[] }[];
+};
+
+type Selection = {
+  groupKey: string;
+  choiceKey: string;
+  name: string;
+  points: number;
+  quantity: number;
+  selections: Selection[];
+};
+```
+
+Names and points are copied in when the list is saved, so a shared list displays without its catalogue.
+An entry's `points` is its total. A selection's `points` is for its whole `quantity`, and is already
+included in the entry's total. For built-in lists, the server recalculates points instead of trusting
+the browser. Array order is the order of units in the list.
+
+**Data versions.** Each version has its own catalogues, so a points update never changes a saved list.
+`key` is a stable name, such as `river-guard`, that stays the same across versions. When a newer version
+exists, the user can choose to update a list: units and options are matched by `key`, and the user sees
+what changed before accepting. The same `key` always means the same item within a catalogue, even when
+it appears in several places. Imported catalogues use the source file's IDs as keys.
 
 **Guest lists.** Guest lists are stored in the browser and never as server rows without an owner. When a
 guest signs up, their lists are saved to the new account.
 
-The game system, faction, unit and option tables hold only data Listmarch ships. Imported catalogues are
-not in the database. A roster built from one has these differences:
+### Rules the engine checks
 
-| Field on `Roster` | Notes |
-| --- | --- |
-| `source` | `built_in` or `imported` |
-| `factionId` | Null when `source` is `imported` |
-| `importedSnapshot` (JSON) | Entries as picked: names, sizes, options, points. Null when `built_in` |
-| `importedDataHash` | Fingerprint of the converted data, to tell whether this device has the same version |
-
-### Rules the engine checks (MVP)
+Phase 1:
 
 - Total points ≤ points limit
-- Copies per unit ≤ `maxPerRoster` (1 for unique units)
-- Required roles present (e.g. at least one Character)
-- Selected options are valid for the unit
-- Each issue carries `severity`, `code`, a plain-language `message`, and the `entryIds` it relates to,
-  so the UI can highlight exactly what to fix
+- Copies per unit ≤ `maxPerArmy` (1 for unique units)
+- Army limits (e.g. at least one Character)
+- Selected options exist and respect each group's and choice's `min` and `max`, at every level
 
-Rules are **data-driven where possible** (constraints in the data, not hardcoded per game). This keeps
-the engine generic.
+Phase 2, needed for imported data:
+
+- Effects and resources
+
+Each issue carries `severity`, `code`, a plain-language `message`, and the `entryIds` it relates to, so
+the UI can highlight exactly what to fix. Rules live in the data, not in code written for one game.
+
+**Never guess "legal".** If a list uses anything marked `unchecked`, it shows "Not fully checked" instead
+of "Legal", and says whether points or limits are affected. The engine does the same for effects it does
+not support yet.
+
+### What the import test showed
+
+On 2026-12-23 we ran a throwaway converter over one full real-world data set, outside this repo: 46 files,
+36 playable factions.
+
+| Finding | Result |
+| --- | --- |
+| Entries whose list-building rules fit this format | 98.8% (6,489 of 6,571, counting shared units once per faction) |
+| Same, without tag effects and `multiply` | 61% |
+| Entries with conditional points | 31% |
+| Entries where extra copies cost more | 18% |
+| Deepest nesting | 9 levels |
+| Largest converted faction | About 1.5 MB of JSON before compression |
+
+This shows the format can *hold* the rules. It does not show that points come out right: that needs the
+real engine and a comparison with known lists. The rules that did not fit were "any N of these
+conditions" and rounding, plus one unrecognised scope and one rule that changes other entries. They
+become `unchecked`.
+
+Things the converter must handle:
+
+- **Several files at once.** A faction can depend on shared library files and always needs the game system
+  file. The import screen must accept a set of files and name any that are missing.
+- **JSON as well as XML.** The test set was JSON with the same structure as the XML files, plus newer
+  fields that the original format lacks. The XML forms have not been tested yet.
+- **One play mode.** The files mix standard play with campaign play. Import standard play only at first.
+
+> Open question for Phase 2: some limits depend on a "battle size" picked inside the data. Decide how that
+> ties to the list's own `pointsLimit`, so the user does not set the same thing twice.

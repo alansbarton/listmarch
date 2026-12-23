@@ -1,6 +1,6 @@
 # ADR-0008: Versioned game data
 
-- Status: accepted
+- Status: accepted; storage as separate rows replaced by ADR-0012
 - Date: 2026-12-21
 
 ## Context

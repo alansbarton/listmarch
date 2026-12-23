@@ -1,7 +1,7 @@
 # Error handling & monitoring
 
 > Goal: **we find out something broke before any user reports it**, and we have enough context to
-> fix it fast. Status: proposed · Last updated: 2026-12-21
+> fix it fast. Status: proposed · Last updated: 2026-12-23
 
 ## Principles
 
@@ -24,7 +24,7 @@ flowchart TB
   FE -. errors + traces .-> ET[Error tracking<br/>Sentry]
   API -. errors + traces .-> ET
   API -. structured logs .-> LOG[Log aggregation]
-  UP[Uptime + synthetic checks] -- every 1–5 min --> FE
+  UP[Uptime + synthetic checks] -- "uptime: 1–5 min, synthetic: about 30 min" --> FE
   UP -- /health, /health/ready --> API
   ET --> AL[Alerts<br/>email · push · Slack/Discord]
   LOG --> AL

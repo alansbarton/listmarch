@@ -23,7 +23,7 @@
 ## Documentation
 
 - `README.md`: what it is, screenshot/GIF, live link, tech stack, quick start, scripts, links to docs
-- `docs/`: brief, architecture, data & IP, roadmap, conventions
+- `docs/`: brief, tech stack, architecture, data & IP, roadmap, conventions, error handling & monitoring
 - `docs/adr/NNNN-title.md`: one per significant decision (context → decision → consequences)
 - Code comments explain **why**, not what. TSDoc on exported functions in `packages/shared`.
 - API docs generated from schemas (OpenAPI at `/docs`)

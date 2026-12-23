@@ -1,6 +1,6 @@
 # Project brief — Listmarch
 
-> Status: draft for planning · Owner: Alan · Last updated: 2026-12-21
+> Status: draft for planning · Owner: Alan · Last updated: 2026-12-23
 
 ## One-liner
 
@@ -23,7 +23,8 @@ Listmarch competes on **UX, not data volume**. Do fewer things, and make them fe
 
 1. **Portfolio:** show modern full-stack TypeScript skills: clean architecture, testing, CI/CD,
    documentation and a deployed product.
-2. **Live product:** a public site real players can use, built to scale to more users and games.
+2. **Live product:** a live site for Alan and friends, about 20 people at first, designed so it can
+   grow to more users and games. Growth is welcome but not required.
 3. **Learning:** become fluent in TypeScript, React/Next.js, Node.js and Prisma.
 
 ## Target users
@@ -57,7 +58,7 @@ Listmarch competes on **UX, not data volume**. Do fewer things, and make them fe
 ## Success criteria
 
 - Phase 1: a new user builds and exports a valid 2000-point list in under 5 minutes without help
-- Phase 2: the same user can also share it by link in that time
+- Phase 2: a signed-in user can also share it by link with another member in that time
 - Lighthouse: 90+ on performance and accessibility; core flows covered by end-to-end tests
 - CI green on every merge to `main`; deployed automatically
 - The README and docs let another developer run the project locally in under 15 minutes
@@ -68,6 +69,9 @@ Listmarch competes on **UX, not data volume**. Do fewer things, and make them fe
       or GitHub project. Check the domain and trademark registers before launch.
 - [x] **Game data.** Our own format, plus private BattleScribe imports that stay on the user's
       device. See ADR-0006.
-- [x] **Accounts.** Guest-first, with optional sign-up from Phase 2. See ADR-0007.
-- [ ] **Monetisation.** Never, or optional later? This affects IP risk.
-- [ ] **Hosting budget.** Free tiers to start, and what's the monthly ceiling?
+- [x] **Accounts.** Guest-first, with optional accounts from Phase 2, invite-only at first. See ADR-0007
+      and ADR-0011.
+- [x] **Monetisation.** Not planned, but not ruled out in the long term. It raises IP risk, so get
+      advice first.
+- [ ] **Hosting budget.** Free tiers to start, sized for about 20 people. Set the monthly ceiling
+      before the Phase 1 deployment.
