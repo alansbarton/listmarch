@@ -39,7 +39,8 @@ About me
   documentation matter as much as features.
 
 How we work
-- I do all the git work myself: commits, branches, pushes and PRs. Don't run git commands. When a
+- I do all the git work myself: commits, branches, pushes and PRs. Only run read-only git
+  commands (status, diff, log). When a
   change is ready, suggest a Conventional Commit message (e.g. "feat(api): add roster endpoints").
 - I manage the database myself: creating databases, running migrations, seeding, backups and
   production data. Give me the commands and explain what each one does. Don't run them against

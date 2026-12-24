@@ -9,6 +9,8 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 
 - [ ] Confirm name; create the GitHub repo (public) with a README, LICENSE (MIT suggested) and
       `docs/` (these files)
+- [x] Short `CLAUDE.md` with working rules and links to these docs
+- [ ] Add the real commands (install, dev, test, lint) to `CLAUDE.md` once they exist
 - [ ] Monorepo: pnpm workspaces, Turborepo, base tsconfig, ESLint, Prettier, EditorConfig
 - [ ] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
 - [ ] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
