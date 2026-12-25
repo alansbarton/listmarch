@@ -7,7 +7,7 @@
 
 Goal: an empty but professional repo where everything runs locally and CI is green.
 
-- [ ] Confirm name; create the GitHub repo (public) with a README, LICENSE (MIT suggested) and
+- [x] Confirm name; create the GitHub repo (public) with a README, LICENSE (MIT suggested) and
       `docs/` (these files)
 - [x] Short `CLAUDE.md` with working rules and links to these docs
 - [ ] Add the real commands (install, dev, test, lint) to `CLAUDE.md` once they exist
@@ -15,14 +15,15 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [ ] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
 - [ ] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
 - [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them): only
-      `GameSystem`, `DataVersion` and `Catalogue`
+      `GameSystem`, `DataVersion` and `Catalogue`. Done last, with `/health/ready`, once Docker is
+      available on the development machine
 - [ ] `apps/web`: Next.js + Tailwind + shadcn/ui shell with a home page that calls `/health`
 - [ ] Error foundations (see 07): shared `AppError` and error shape, Fastify global error handler,
       request IDs, `/health` + `/health/ready`, Next.js error boundaries, Sentry on web and API,
       with a test error confirming that events arrive
 - [ ] GitHub Actions: install → lint → typecheck → test → build on every PR
 - [ ] Branch protection on `main`; PR template; issue templates
-- [ ] ADR-0001 through ADR-0005 recording the stack decisions
+- [x] ADR-0001 through ADR-0005 recording the stack decisions
 
 **Portfolio value:** clean repo structure and CI badge from the first week.
 

@@ -1,2 +1,41 @@
 # Personal Claude Code notes
 CLAUDE.local.md
+
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+build/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Secrets: commit .env.example only
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Real game data must never be committed (docs/04-data-and-ip.md)
+*.cat
+*.catz
+*.gst
+*.gstz
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

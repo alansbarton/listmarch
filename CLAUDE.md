@@ -1,7 +1,7 @@
 # Listmarch
 
 An army list builder for tabletop wargames. Planned as a TypeScript monorepo: Next.js web app, Fastify
-API, PostgreSQL with Prisma, and a shared rules engine. **Status: planning finished, Phase 0 not started.**
+API, PostgreSQL with Prisma, and a shared rules engine. **Status: Phase 0 in progress.**
 
 ## Working with Alan
 
