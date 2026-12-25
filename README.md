@@ -1,5 +1,7 @@
 # Listmarch
 
+[![CI](https://github.com/alansbarton/listmarch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alansbarton/listmarch/actions/workflows/ci.yml)
+
 A fast, friendly army list builder for tabletop miniature wargames. Build a legal list in minutes, see
 points and rule problems as you go, and share it with a link.
 

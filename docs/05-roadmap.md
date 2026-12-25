@@ -21,7 +21,7 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [ ] Error foundations (see 07): shared `AppError` and error shape, Fastify global error handler,
       request IDs, `/health` + `/health/ready`, Next.js error boundaries, Sentry on web and API,
       with a test error confirming that events arrive
-- [ ] GitHub Actions: install → lint → typecheck → test → build on every PR
+- [x] GitHub Actions: install → lint → typecheck → test → build on every PR
 - [ ] Branch protection on `main`; PR template; issue templates
 - [x] ADR-0001 through ADR-0005 recording the stack decisions
 
