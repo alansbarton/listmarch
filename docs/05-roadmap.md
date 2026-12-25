@@ -12,7 +12,7 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [x] Short `CLAUDE.md` with working rules and links to these docs
 - [x] Add the real commands (install, dev, test, lint) to `CLAUDE.md` once they exist
 - [x] Monorepo: pnpm workspaces, Turborepo, base tsconfig, ESLint, Prettier, EditorConfig
-- [ ] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
+- [x] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
 - [ ] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
 - [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them): only
       `GameSystem`, `DataVersion` and `Catalogue`. Done last, with `/health/ready`, once Docker is
