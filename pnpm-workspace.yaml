@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Refuse to install on an unsupported Node.js version.
+engineStrict: true
+
+# One place for versions that several packages share. Packages refer to them as "catalog:".
+catalog:
+  eslint: ^10.17.0
+  # Stay on 6.0.x until typescript-eslint supports 7. See docs/02-tech-stack.md.
+  typescript: ~6.0.3

@@ -1,0 +1,5 @@
+# Use LF line endings on every operating system.
+* text=auto eol=lf
+
+# Generated file: collapse it in GitHub diffs.
+pnpm-lock.yaml linguist-generated=true

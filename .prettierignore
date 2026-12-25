@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+
+# Written by hand. Prettier would re-pad every table on each edit and make diffs hard to read.
+*.md

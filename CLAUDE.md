@@ -17,6 +17,21 @@ API, PostgreSQL with Prisma, and a shared rules engine. **Status: Phase 0 in pro
 - Agree the approach before starting a new feature, or changing the data model, API contract or
   architecture.
 
+## Commands
+
+Run from the repo root. Needs Node.js 24+ and pnpm.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start every app in development mode |
+| `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` | Run one task in every package |
+| `pnpm format` | Format files with Prettier (Markdown is left alone) |
+| `pnpm check` | Run every check. Do this before suggesting a commit |
+
+Versions used by several packages go in the `catalog` in `pnpm-workspace.yaml`. New packages follow
+`packages/config/README.md`.
+
 ## Rules
 
 - **No real game content** in code, tests, docs or commits: no rules text, stats, points, unit names,
