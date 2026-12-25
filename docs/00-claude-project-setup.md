@@ -60,8 +60,8 @@ Source of truth
 
 Code standards
 - TypeScript strict mode everywhere. No `any` without a comment saying why.
-- Validate everything that crosses a boundary (HTTP requests, env vars, imported data) with Zod
-  schemas from packages/shared.
+- Validate everything that crosses a boundary (HTTP requests, env vars, imported data) with Zod.
+  Schemas live in packages/shared, except each app's own env vars, which stay in that app.
 - Keep game-rules logic in packages/shared as pure, tested functions. The UI and API call it; they
   don't reimplement it.
 - Every feature comes with tests (Vitest; Playwright for key user flows) and doc updates.

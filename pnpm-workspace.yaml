@@ -5,6 +5,11 @@ packages:
 # Refuse to install on an unsupported Node.js version.
 engineStrict: true
 
+# Packages may not run their own scripts during install unless they are allowed here.
+allowBuilds:
+  # Used by tsx. It works without its install script.
+  esbuild: false
+
 # One place for versions that several packages share. Packages refer to them as "catalog:".
 catalog:
   eslint: ^10.17.0

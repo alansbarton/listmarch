@@ -5,8 +5,8 @@
 A fast, friendly army list builder for tabletop miniature wargames. Build a legal list in minutes, see
 points and rule problems as you go, and share it with a link.
 
-> **Status: early development.** Planning is finished and the foundations are being built. There is no
-> app to run yet. See the [roadmap](docs/05-roadmap.md).
+> **Status: early development.** Planning is finished and the foundations are being built. Only the
+> API skeleton runs so far. See the [roadmap](docs/05-roadmap.md).
 
 ## What it will do
 
@@ -39,10 +39,12 @@ You need [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
-pnpm check
+pnpm dev
 ```
 
-`pnpm check` runs the formatting, lint, type, test and build checks. The other commands are in
+The API is then at <http://127.0.0.1:3001/health>. There is no web app yet.
+
+Before committing, run `pnpm check`. It runs the formatting, lint, type, test and build checks. The other commands are in
 [package.json](package.json).
 
 ## Documentation

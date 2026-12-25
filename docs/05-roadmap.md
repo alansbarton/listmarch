@@ -13,7 +13,7 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [x] Add the real commands (install, dev, test, lint) to `CLAUDE.md` once they exist
 - [x] Monorepo: pnpm workspaces, Turborepo, base tsconfig, ESLint, Prettier, EditorConfig
 - [x] `packages/shared` with Zod and Vitest, plus the first rules-engine function and its tests
-- [ ] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
+- [x] `apps/api`: Fastify hello world, `/health`, env config validated with Zod, pino logging
 - [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them): only
       `GameSystem`, `DataVersion` and `Catalogue`. Done last, with `/health/ready`, once Docker is
       available on the development machine
@@ -22,7 +22,7 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
       request IDs, `/health` + `/health/ready`, Next.js error boundaries, Sentry on web and API,
       with a test error confirming that events arrive
 - [x] GitHub Actions: install → lint → typecheck → test → build on every PR
-- [ ] Branch protection on `main`; PR template; issue templates
+- [x] Branch protection on `main`; PR template; issue templates
 - [x] ADR-0001 through ADR-0005 recording the stack decisions
 
 **Portfolio value:** clean repo structure and CI badge from the first week.
