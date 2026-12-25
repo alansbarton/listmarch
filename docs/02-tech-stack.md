@@ -1,6 +1,7 @@
 # Tech stack
 
-> Status: proposed. Confirm each row, then record final choices as ADRs in `docs/adr/`.
+> Status: accepted 2026-12-25, except auth, which is decided in Phase 2, and hosting. See ADR-0001 to
+> ADR-0005.
 > Versions checked 2026-12-23. Re-check before installing.
 
 ## Summary
@@ -16,7 +17,7 @@
 | Validation | **Zod** in `packages/shared` | One schema validates the API and types the frontend |
 | Database | **PostgreSQL** | Industry standard, scales well, managed options everywhere |
 | ORM | **Prisma 7** | Readable schema file, migrations, typed queries |
-| Auth | **Better Auth** (or Auth.js) | Open-source, self-hosted, works with Postgres/Prisma, no per-user fees. Verify before choosing |
+| Auth | **Better Auth** (or Auth.js) | Open-source, self-hosted, works with Postgres/Prisma, no per-user fees. Decide in Phase 2 |
 | Tests | **Vitest** (unit/API), **Playwright** (E2E) | Modern, fast, the TS default |
 | Lint/format | **ESLint (typescript-eslint) + Prettier** | Standard |
 | CI/CD | **GitHub Actions** | Visible on GitHub, free for public repos |
