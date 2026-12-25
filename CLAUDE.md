@@ -38,8 +38,8 @@ Versions used by several packages go in the `catalog` in `pnpm-workspace.yaml`. 
   artwork or logos. Use only the original sample game. Real data files stay outside this repo; never copy
   from them, link to them or say where to find them.
 - TypeScript strict. No `any` without a comment saying why.
-- Validate everything that crosses a boundary (requests, env vars, imported data) with Zod schemas from
-  `packages/shared`.
+- Validate everything that crosses a boundary (requests, env vars, imported data) with Zod. Schemas live in
+  `packages/shared`, except each app's own env vars, which stay in that app.
 - Game rules live only in `packages/shared`, as pure, tested functions. The web app and API call them.
 - Every feature includes tests, error-path tests and doc updates.
 - Never swallow an error. Unexpected errors go to Sentry with a request ID, but never with imported data.

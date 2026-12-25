@@ -54,8 +54,9 @@ listmarch/
 │   │       │       ├── rosters.repository.ts  # database access (Prisma)
 │   │       │       └── rosters.test.ts
 │   │       ├── plugins/  # db, auth, cors, error handling
+│   │       ├── app.ts    # creates the API; tests use this directly
 │   │       ├── config.ts # env vars validated with Zod
-│   │       └── server.ts
+│   │       └── server.ts # starts it
 │   └── mobile/           # Expo app (Phase 4)
 ├── packages/
 │   ├── shared/           # Zod schemas, types, rules engine (+ tests)
