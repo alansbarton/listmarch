@@ -31,6 +31,18 @@ The rules engine is a shared package of pure functions. The web app uses it for 
 API uses the same code to check lists saved to an account. See the
 [architecture](docs/03-architecture.md).
 
+## Development
+
+You need [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io).
+
+```sh
+pnpm install
+pnpm check
+```
+
+`pnpm check` runs the formatting, lint, type, test and build checks. The other commands are in
+[package.json](package.json).
+
 ## Documentation
 
 - [Project brief](docs/01-project-brief.md)
