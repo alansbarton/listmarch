@@ -1,0 +1,12 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "typecheck": {
+      // Both write generated types to .next, so they must not run at the same time.
+      "dependsOn": ["^build", "build"]
+    }
+  }
+}
