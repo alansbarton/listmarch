@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { createReference, getDigest } from "@/lib/error-reference";
 import { reportError } from "@/lib/report-error";
 
 type ErrorMessageProps = {
@@ -13,11 +14,14 @@ type ErrorMessageProps = {
 
 /** What visitors see when something unexpected breaks. The real error is reported, never shown. */
 export function ErrorMessage({ error, retry }: ErrorMessageProps) {
-  useEffect(() => {
-    reportError(error);
-  }, [error]);
+  const digest = getDigest(error);
+  // Set once, so the reference stays the same while this message is on screen.
+  const [reference] = useState(() => digest ?? createReference());
 
-  const reference = getReference(error);
+  useEffect(() => {
+    // An error with a digest came from the server, which has already reported it in more detail.
+    if (digest === undefined) reportError(error, { reference });
+  }, [error, digest, reference]);
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start justify-center gap-4 px-4 py-12">
@@ -29,16 +33,7 @@ export function ErrorMessage({ error, retry }: ErrorMessageProps) {
       <Button size="lg" onClick={retry}>
         Try again
       </Button>
-      {reference !== undefined && (
-        <p className="text-sm text-muted-foreground">Reference: {reference}</p>
-      )}
+      <p className="text-sm text-muted-foreground">Reference: {reference}</p>
     </main>
   );
-}
-
-/** Next.js adds a digest to errors from the server. The same digest is in the server's log. */
-function getReference(error: unknown): string | undefined {
-  return error instanceof Error && "digest" in error && typeof error.digest === "string"
-    ? error.digest
-    : undefined;
 }

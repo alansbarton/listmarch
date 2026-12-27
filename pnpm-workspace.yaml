@@ -12,6 +12,10 @@ allowBuilds:
 
 # One place for versions that several packages share. Packages refer to them as "catalog:".
 catalog:
+  # Keep these three on the same version. They only find each other when it matches.
+  "@sentry/browser": ^11.29.0
+  "@sentry/core": ^11.29.0
+  "@sentry/node": ^11.29.0
   eslint: ^10.17.0
   # Stay on 6.0.x until typescript-eslint supports 7. See docs/02-tech-stack.md.
   typescript: ~6.0.3

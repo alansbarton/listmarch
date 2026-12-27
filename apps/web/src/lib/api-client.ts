@@ -90,6 +90,6 @@ function parseJson(text: string): unknown {
 }
 
 function reported(error: ApiError): ApiError {
-  reportError(error);
+  reportError(error, { requestId: error.requestId });
   return error;
 }
