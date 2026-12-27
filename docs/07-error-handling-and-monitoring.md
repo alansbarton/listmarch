@@ -116,8 +116,11 @@ suitable for launch.
 
 ## Privacy
 
-- Scrub emails, tokens, cookies and passwords from logs and Sentry events (Sentry's data scrubbing
-  plus our own `beforeSend`)
+- Error reports hold only the fields allowed by `scrubErrorEvent` in `packages/shared`. Request data,
+  user details, IP addresses and variable values are never sent
+- Emails, tokens, cookies and passwords are also removed from error messages. This is a safety net and
+  cannot catch everything, so never put user or imported data in an error message
+- Logs stay on our own servers. Do not log request bodies or headers
 - Session replay masks all text and inputs by default
 - Mention error tracking in the privacy policy
 

@@ -2,6 +2,8 @@ import type { Server } from "node:http";
 
 import type { FastifyBaseLogger } from "fastify";
 
+import { captureError, stopMonitoring } from "./monitoring.js";
+
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 const IDLE_CHECK_MS = 100;
 
@@ -39,6 +41,7 @@ export function handleShutdown(
 
     try {
       await app.close();
+      await stopMonitoring();
     } catch (error) {
       app.log.error({ err: error }, "Shutdown failed");
       exitCode = 1;
@@ -60,6 +63,7 @@ export function handleShutdown(
   for (const event of ["uncaughtException", "unhandledRejection"] as const) {
     proc.on(event, (error: unknown) => {
       app.log.fatal({ err: error }, `Stopping after ${event}`);
+      captureError(error, { level: "fatal" });
       exitCode = 1;
       void stop();
     });

@@ -2,6 +2,7 @@ import { AppError, toValidationError, type ErrorResponse } from "@listmarch/shar
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { z } from "zod";
 
+import { captureError } from "../monitoring.js";
 import { REQUEST_ID_HEADER } from "./request-id.js";
 
 const GENERIC_MESSAGE = "Something went wrong on our side. Please try again.";
@@ -12,6 +13,7 @@ export function handleError(error: unknown, request: FastifyRequest, reply: Fast
 
   if (status >= 500) {
     request.log.error({ err: error }, "Request failed unexpectedly");
+    captureError(error, { requestId: request.id, route: request.routeOptions.url });
   } else {
     request.log.info({ code: appError.code, details: appError.details }, "Request rejected");
   }

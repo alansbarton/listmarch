@@ -13,6 +13,9 @@ Run `pnpm dev` from the repo root, then open <http://127.0.0.1:3001/health>.
 To report a problem from a route or service, throw an `AppError` from `@listmarch/shared`. Users see its
 message. Any other error becomes a 500 with a generic message, and the full error goes to the log.
 
+Unexpected errors also go to Sentry when `SENTRY_DSN` is set. To test it, set `ENABLE_ERROR_TEST=true` in
+`.env` and open <http://127.0.0.1:3001/debug/error>. `src/monitoring.ts` decides what is sent.
+
 Settings and their defaults are listed in [.env.example](.env.example). To change one locally, copy that
 file to `.env`.
 

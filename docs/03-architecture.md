@@ -56,6 +56,7 @@ listmarch/
 │   │       ├── plugins/  # request IDs, db, auth, cors, error handling
 │   │       ├── app.ts    # creates the API; tests use this directly
 │   │       ├── config.ts # env vars validated with Zod
+│   │       ├── monitoring.ts # error reports to Sentry
 │   │       ├── server.ts # starts it
 │   │       └── shutdown.ts # stops it cleanly
 │   └── mobile/           # Expo app (Phase 4)
