@@ -1,7 +1,9 @@
+type Stacktrace = { frames?: { filename?: string; vars?: unknown }[] };
+
 /** The parts of a Sentry event we read or change. Written out here so this package needs no Sentry code. */
 type ScrubbableEvent = {
   message?: string;
-  exception?: { values?: { value?: string; stacktrace?: { frames?: { vars?: unknown }[] } }[] };
+  exception?: { values?: { value?: string; stacktrace?: Stacktrace }[] };
   request?: { headers?: Record<string, string> };
   contexts?: Record<string, unknown>;
   sdk?: { settings?: { infer_ip?: "auto" | "never" } };
@@ -49,7 +51,7 @@ export function scrubErrorEvent<Event extends object>(event: Event & ScrubbableE
       values: event.exception.values.map((exception) => ({
         ...exception,
         ...(exception.value === undefined ? {} : { value: redactSecrets(exception.value) }),
-        ...(exception.stacktrace ? { stacktrace: removeVariables(exception.stacktrace) } : {}),
+        ...(exception.stacktrace ? { stacktrace: scrubStacktrace(exception.stacktrace) } : {}),
       })),
     };
   }
@@ -66,13 +68,22 @@ export function scrubErrorEvent<Event extends object>(event: Event & ScrubbableE
   return allowed;
 }
 
-function removeVariables(stacktrace: { frames?: { vars?: unknown }[] }) {
+function scrubStacktrace(stacktrace: Stacktrace): Stacktrace {
+  if (!stacktrace.frames) return stacktrace;
+
   return {
     ...stacktrace,
-    ...(stacktrace.frames
-      ? { frames: stacktrace.frames.map((frame) => ({ ...frame, vars: undefined })) }
-      : {}),
+    frames: stacktrace.frames.map((frame) => ({
+      ...frame,
+      vars: undefined,
+      ...(frame.filename === undefined ? {} : { filename: removePageAddress(frame.filename) }),
+    })),
   };
+}
+
+/** Code written inside a page is reported under the page's own address, which can hold a private link. */
+function removePageAddress(filename: string): string {
+  return /^https?:/.test(filename) && !/\.m?js$/.test(filename) ? "[page]" : filename;
 }
 
 const REMOVED = "[removed]";

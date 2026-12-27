@@ -47,7 +47,7 @@ describe("apiGet", () => {
     expect(error.code).toBe("UNREACHABLE");
     expect(error.requestId).toMatch(/^web_/);
     expect(error.message).not.toContain("fetch failed");
-    expect(reportError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(error, { requestId: error.requestId });
   });
 
   it.each([
@@ -61,7 +61,7 @@ describe("apiGet", () => {
     const error = await getFailure();
 
     expect(error.code).toBe("UNEXPECTED_RESPONSE");
-    expect(reportError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(error, { requestId: error.requestId });
   });
 
   function apiFailure(status: number, code: string) {
@@ -86,6 +86,6 @@ describe("apiGet", () => {
 
     const error = await getFailure();
 
-    expect(reportError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(error, { requestId: error.requestId });
   });
 });

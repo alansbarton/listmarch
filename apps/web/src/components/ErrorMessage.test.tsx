@@ -13,20 +13,28 @@ describe("ErrorMessage", () => {
     vi.resetAllMocks();
   });
 
-  it("reports the error without showing it", () => {
-    const error = Object.assign(new Error("secret detail"), { digest: "12345" });
+  it("reports a browser error with the reference it shows, but not the error itself", () => {
+    const error = new Error("secret detail");
     const { container } = render(<ErrorMessage error={error} retry={vi.fn()} />);
 
-    expect(reportError).toHaveBeenCalledExactlyOnceWith(error);
-    expect(screen.getByText("Reference: 12345")).toBeDefined();
+    const reference = screen.getByText(/^Reference: web_[0-9a-f]{12}$/).textContent.slice(11);
+    expect(reportError).toHaveBeenCalledExactlyOnceWith(error, { reference });
     expect(container.textContent).not.toContain("secret detail");
+  });
+
+  it("shows the server's reference and does not report the error twice", () => {
+    const error = Object.assign(new Error("hidden"), { digest: "12345" });
+    render(<ErrorMessage error={error} retry={vi.fn()} />);
+
+    expect(screen.getByText("Reference: 12345")).toBeDefined();
+    expect(reportError).not.toHaveBeenCalled();
   });
 
   it("works for thrown values that are not errors", () => {
     render(<ErrorMessage error="just text" retry={vi.fn()} />);
 
     expect(screen.getByRole("heading", { name: "Something went wrong" })).toBeDefined();
-    expect(screen.queryByText(/Reference/)).toBeNull();
+    expect(screen.getByText(/Reference: web_/)).toBeDefined();
   });
 
   it("lets the visitor try again", () => {

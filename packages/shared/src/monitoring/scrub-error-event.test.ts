@@ -71,6 +71,23 @@ describe("scrubErrorEvent", () => {
   });
 });
 
+describe("file names in the stack trace", () => {
+  it.each([
+    ["https://example.com/shared/secret-link", "[page]"],
+    [
+      "https://example.com/_next/static/chunks/app.js",
+      "https://example.com/_next/static/chunks/app.js",
+    ],
+    ["/srv/api/dist/app.js", "/srv/api/dist/app.js"],
+  ])("reports %s as %s", (filename, expected) => {
+    const event = { exception: { values: [{ stacktrace: { frames: [{ filename }] } }] } };
+
+    expect(scrubErrorEvent(event).exception.values[0]?.stacktrace.frames).toEqual([
+      { filename: expected },
+    ]);
+  });
+});
+
 describe("redactSecrets", () => {
   it.each([
     [

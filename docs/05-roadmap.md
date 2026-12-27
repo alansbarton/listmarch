@@ -21,7 +21,7 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [x] API error foundations (see 07): shared `AppError` and error shape, Fastify global error handler,
       request IDs, clean shutdown
 - [x] Web error foundations (see 07): API client wrapper, Next.js error boundaries
-- [ ] Sentry on web and API, with a test error confirming that events arrive
+- [x] Sentry on web and API, with a test error confirming that events arrive
 - [x] GitHub Actions: install → lint → typecheck → test → build on every PR
 - [x] Branch protection on `main`; PR template; issue templates
 - [x] ADR-0001 through ADR-0005 recording the stack decisions

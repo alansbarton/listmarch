@@ -2,6 +2,8 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      // Settings are built into the browser code, so a change to them needs a new build.
+      "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "typecheck": {
