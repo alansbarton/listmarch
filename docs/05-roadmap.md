@@ -17,10 +17,10 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 - [ ] `docker-compose.yml` with Postgres; Prisma 7 schema and first migration (you run them): only
       `GameSystem`, `DataVersion` and `Catalogue`. Done last, with `/health/ready`, once Docker is
       available on the development machine
-- [ ] `apps/web`: Next.js + Tailwind + shadcn/ui shell with a home page that calls `/health`
+- [x] `apps/web`: Next.js + Tailwind + shadcn/ui shell with a home page that calls `/health`
 - [x] API error foundations (see 07): shared `AppError` and error shape, Fastify global error handler,
       request IDs, clean shutdown
-- [ ] Web error foundations (see 07): API client wrapper, Next.js error boundaries
+- [x] Web error foundations (see 07): API client wrapper, Next.js error boundaries
 - [ ] Sentry on web and API, with a test error confirming that events arrive
 - [x] GitHub Actions: install → lint → typecheck → test → build on every PR
 - [x] Branch protection on `main`; PR template; issue templates

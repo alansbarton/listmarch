@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+
+import { ApiStatus } from "@/components/ApiStatus";
 import { Button } from "@/components/ui/button";
 
 const features = [
@@ -45,6 +48,13 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      {/* The rest of the page is sent straight away, and the status follows when the API answers. */}
+      <footer className="text-sm text-muted-foreground">
+        <Suspense fallback={<p>Checking our server…</p>}>
+          <ApiStatus />
+        </Suspense>
+      </footer>
     </main>
   );
 }
