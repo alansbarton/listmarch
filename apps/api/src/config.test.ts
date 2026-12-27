@@ -4,11 +4,17 @@ import { loadConfig } from "./config.js";
 
 describe("loadConfig", () => {
   it("uses the defaults when nothing is set", () => {
-    expect(loadConfig({})).toEqual({ HOST: "127.0.0.1", PORT: 3001, LOG_LEVEL: "info" });
+    expect(loadConfig({})).toEqual({
+      HOST: "127.0.0.1",
+      PORT: 3001,
+      LOG_LEVEL: "info",
+      SENTRY_ENVIRONMENT: "development",
+      ENABLE_ERROR_TEST: false,
+    });
   });
 
   it("reads values and converts the port to a number", () => {
-    expect(loadConfig({ HOST: "0.0.0.0", PORT: "8080", LOG_LEVEL: "debug" })).toEqual({
+    expect(loadConfig({ HOST: "0.0.0.0", PORT: "8080", LOG_LEVEL: "debug" })).toMatchObject({
       HOST: "0.0.0.0",
       PORT: 8080,
       LOG_LEVEL: "debug",
