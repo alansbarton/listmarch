@@ -1,7 +1,10 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import HomePage from "./page";
+
+// Server components that wait for data cannot run in this simulated browser. It has its own tests.
+vi.mock("@/components/ApiStatus", () => ({ ApiStatus: () => null }));
 
 describe("HomePage", () => {
   beforeEach(() => {
