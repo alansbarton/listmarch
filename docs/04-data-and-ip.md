@@ -86,7 +86,14 @@ has the same data.
 
 ### Catalogue format
 
-The Zod schemas in `packages/shared` will be the source of truth. This is the intended shape:
+The Zod schemas in `packages/shared` are the source of truth. The full intended shape is below.
+
+**Phase 1 supports a part of it:** tags, army limits that count a tag, units, groups and choices, with
+nested options. Everything else is refused with an error, never ignored, because skipping a rule could make
+an illegal list look legal. That covers `resources`, `armyOptions`, `effects`, `costs`, `limits`, `hidden`,
+`unchecked`, tags on choices, and groups directly inside groups.
+
+Points are whole numbers, 0 or more. A missing `min` means 0 and a missing `max` means no limit.
 
 ```ts
 type Catalogue = {

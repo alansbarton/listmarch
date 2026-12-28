@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { pointsSchema } from "./points.js";
+
 /**
  * One unit in a list.
  *
@@ -12,7 +14,7 @@ export const rosterEntrySchema = z.object({
   unitKey: z.string().min(1),
   name: z.string().min(1),
   /** Total for the whole entry, options included. */
-  points: z.int().nonnegative(),
+  points: pointsSchema,
 });
 
 export type RosterEntry = z.infer<typeof rosterEntrySchema>;

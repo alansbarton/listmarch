@@ -33,7 +33,8 @@ Goal: an empty but professional repo where everything runs locally and CI is gre
 Goal: build, validate and save a list on the device with the sample game data, on a live site. No
 account needed.
 
-- [ ] Catalogue and list Zod schemas in `packages/shared` (see 04 and ADR-0012)
+- [x] Catalogue Zod schema in `packages/shared` (see 04 and ADR-0012)
+- [ ] List Zod schema in `packages/shared`
 - [ ] Sample game data (original) as catalogue files, including nested options + seed script that
       validates them
 - [ ] API: game systems, catalogues (read-only)
@@ -61,6 +62,7 @@ account needed.
       (ADR-0010); after signing in, the user returns to the shared list
 - [ ] Tests that signed-out visitors and revoked links cannot read a shared list
 - [ ] Duplicate list; list history
+- [ ] Catalogue schema: the rest of the format in 04 (effects, resources, army options and more)
 - [ ] Rules engine: effects and resources, with sample data that uses each kind; "Not fully checked"
       status
 - [ ] `packages/data-import`: in-browser BattleScribe converter (XML and JSON) + import UI that takes
