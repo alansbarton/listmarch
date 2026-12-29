@@ -62,6 +62,7 @@ listmarch/
 │   └── mobile/           # Expo app (Phase 4)
 ├── packages/
 │   ├── shared/           # Zod schemas, types, rules engine (+ tests)
+│   ├── sample-data/      # Silt & Cinder, the original sample game
 │   ├── data-import/      # BattleScribe → Listmarch converter; runs in the browser (Phase 2)
 │   └── config/           # shared tsconfig / eslint presets
 ├── docs/                 # these planning docs + adr/

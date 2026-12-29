@@ -1,0 +1,216 @@
+{
+  "formatVersion": 1,
+  "key": "cinder-clans",
+  "name": "Cinder Clans",
+  "tags": [
+    { "key": "leader", "name": "Leader" },
+    { "key": "core", "name": "Core" },
+    { "key": "elite", "name": "Elite" },
+    { "key": "support", "name": "Support" }
+  ],
+  "armyLimits": [
+    { "count": { "of": "tag", "key": "leader", "within": "army" }, "min": 1, "max": 3 },
+    { "count": { "of": "tag", "key": "core", "within": "army" }, "min": 3 },
+    { "count": { "of": "tag", "key": "elite", "within": "army" }, "max": 3 },
+    { "count": { "of": "tag", "key": "support", "within": "army" }, "max": 2 }
+  ],
+  "units": [
+    {
+      "key": "cinder-chief",
+      "name": "Cinder Chief",
+      "points": 95,
+      "tags": ["leader"],
+      "maxPerArmy": 2,
+      "groups": [
+        {
+          "key": "weapon",
+          "name": "Weapon",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "iron-tongs", "name": "Iron tongs", "points": 0, "max": 1, "default": 1 },
+            { "key": "slag-maul", "name": "Slag maul", "points": 15, "max": 1 }
+          ]
+        },
+        {
+          "key": "trophies",
+          "name": "Trophies",
+          "max": 1,
+          "choices": [
+            { "key": "cracked-bell", "name": "Cracked bell", "points": 10, "max": 1 },
+            { "key": "glass-crown", "name": "Glass crown", "points": 20, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "grandmother-kiln",
+      "name": "Grandmother Kiln",
+      "points": 170,
+      "tags": ["leader"],
+      "maxPerArmy": 1
+    },
+    {
+      "key": "ash-runners",
+      "name": "Ash Runners",
+      "points": 60,
+      "tags": ["core"],
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "10-models", "name": "10 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "20-models", "name": "20 models", "points": 55, "max": 1 }
+          ]
+        },
+        {
+          "key": "upgrades",
+          "name": "Upgrades",
+          "max": 1,
+          "choices": [{ "key": "pack-leader", "name": "Pack leader", "points": 10, "max": 1 }]
+        }
+      ]
+    },
+    {
+      "key": "coal-hurlers",
+      "name": "Coal Hurlers",
+      "points": 85,
+      "tags": ["core"],
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "5-models", "name": "5 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "10-models", "name": "10 models", "points": 80, "max": 1 }
+          ]
+        },
+        {
+          "key": "ammunition",
+          "name": "Ammunition",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "hot-coals", "name": "Hot coals", "points": 0, "max": 1, "default": 1 },
+            { "key": "tar-pots", "name": "Tar pots", "points": 20, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "slag-shields",
+      "name": "Slag Shields",
+      "points": 140,
+      "tags": ["elite"],
+      "maxPerArmy": 3,
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "5-models", "name": "5 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "10-models", "name": "10 models", "points": 130, "max": 1 }
+          ]
+        },
+        {
+          "key": "upgrades",
+          "name": "Upgrades",
+          "max": 2,
+          "choices": [
+            { "key": "shield-captain", "name": "Shield captain", "points": 15, "max": 1 },
+            { "key": "drummer", "name": "Drummer", "points": 10, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bellows-cart",
+      "name": "Bellows Cart",
+      "points": 110,
+      "tags": ["support"],
+      "maxPerArmy": 2,
+      "groups": [
+        {
+          "key": "extra-bellows",
+          "name": "Extra bellows",
+          "max": 3,
+          "choices": [{ "key": "bellows", "name": "Bellows", "points": 15, "max": 3 }]
+        }
+      ]
+    },
+    {
+      "key": "furnace-beast",
+      "name": "Furnace Beast",
+      "points": 240,
+      "tags": ["support"],
+      "maxPerArmy": 1,
+      "groups": [
+        {
+          "key": "armour",
+          "name": "Armour",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "clay-plates", "name": "Clay plates", "points": 0, "max": 1, "default": 1 },
+            { "key": "iron-plates", "name": "Iron plates", "points": 30, "max": 1 }
+          ]
+        },
+        {
+          "key": "back",
+          "name": "Back",
+          "max": 1,
+          "choices": [
+            {
+              "key": "riding-platform",
+              "name": "Riding platform",
+              "points": 40,
+              "max": 1,
+              "groups": [
+                {
+                  "key": "riders",
+                  "name": "Riders",
+                  "max": 2,
+                  "choices": [
+                    {
+                      "key": "coal-thrower",
+                      "name": "Coal thrower",
+                      "points": 25,
+                      "max": 1,
+                      "groups": [
+                        {
+                          "key": "ammunition",
+                          "name": "Ammunition",
+                          "min": 1,
+                          "max": 1,
+                          "choices": [
+                            {
+                              "key": "hot-coals",
+                              "name": "Hot coals",
+                              "points": 0,
+                              "max": 1,
+                              "default": 1
+                            },
+                            { "key": "tar-pots", "name": "Tar pots", "points": 10, "max": 1 }
+                          ]
+                        }
+                      ]
+                    },
+                    { "key": "beast-handler", "name": "Beast handler", "points": 20, "max": 1 }
+                  ]
+                }
+              ]
+            },
+            { "key": "chimney", "name": "Chimney", "points": 35, "max": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

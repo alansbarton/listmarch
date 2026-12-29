@@ -15,7 +15,8 @@ Since Listmarch will be **public and live**, design to keep risk low from day on
 1. **System-agnostic engine.** Listmarch is "an army list builder for tabletop wargames", not a 40k
    app. Nothing in the code assumes one game.
 2. **No GW content in the repo.** No rules text, datasheet stats, artwork, logos or faction art. The
-   repo ships only **original sample data** (a made-up game/faction) for demos and tests.
+   repo ships only **original sample data** for demos and tests: Silt & Cinder, a made-up game with two
+   factions, in `packages/sample-data`.
 3. **Real-game data stays with the user.** Users import files they already have. Files are converted
    and stored in their browser and are never sent to our servers. The converter drops rules text,
    ability descriptions and unit profiles. Listmarch does not host, link to, or help users find data
@@ -72,7 +73,7 @@ erDiagram
 
 | Table | Key fields | Phase | Notes |
 | --- | --- | --- | --- |
-| GameSystem | id, key, name | 0 | Generic, e.g. "Sample Skirmish" |
+| GameSystem | id, key, name | 0 | Generic, e.g. "Silt & Cinder" |
 | DataVersion | id, gameSystemId, version, publishedAt? | 0 | A published version is never edited; an update is a new version |
 | Catalogue | id, dataVersionId, key, name, `content` (JSON) | 0 | One faction. `key` is unique within its data version |
 | User | set by the auth library | 2 | Plus the library's own tables |

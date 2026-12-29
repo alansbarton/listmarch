@@ -1,0 +1,222 @@
+{
+  "formatVersion": 1,
+  "key": "river-compact",
+  "name": "River Compact",
+  "tags": [
+    { "key": "leader", "name": "Leader" },
+    { "key": "core", "name": "Core" },
+    { "key": "elite", "name": "Elite" },
+    { "key": "support", "name": "Support" }
+  ],
+  "armyLimits": [
+    { "count": { "of": "tag", "key": "leader", "within": "army" }, "min": 1, "max": 2 },
+    { "count": { "of": "tag", "key": "core", "within": "army" }, "min": 2 },
+    { "count": { "of": "tag", "key": "support", "within": "army" }, "max": 3 }
+  ],
+  "units": [
+    {
+      "key": "river-captain",
+      "name": "River Captain",
+      "points": 80,
+      "tags": ["leader"],
+      "maxPerArmy": 2,
+      "groups": [
+        {
+          "key": "weapon",
+          "name": "Weapon",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            {
+              "key": "boarding-hook",
+              "name": "Boarding hook",
+              "points": 0,
+              "max": 1,
+              "default": 1
+            },
+            { "key": "twin-cutlasses", "name": "Twin cutlasses", "points": 5, "max": 1 },
+            { "key": "long-harpoon", "name": "Long harpoon", "points": 10, "max": 1 }
+          ]
+        },
+        {
+          "key": "gear",
+          "name": "Gear",
+          "max": 2,
+          "choices": [
+            { "key": "signal-horn", "name": "Signal horn", "points": 10, "max": 1 },
+            { "key": "lucky-compass", "name": "Lucky compass", "points": 15, "max": 1 },
+            { "key": "oilskin-coat", "name": "Oilskin coat", "points": 10, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "the-harbourmaster",
+      "name": "The Harbourmaster",
+      "points": 145,
+      "tags": ["leader"],
+      "maxPerArmy": 1
+    },
+    {
+      "key": "river-guard",
+      "name": "River Guard",
+      "points": 90,
+      "tags": ["core"],
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "10-models", "name": "10 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "20-models", "name": "20 models", "points": 85, "max": 1 }
+          ]
+        },
+        {
+          "key": "upgrades",
+          "name": "Upgrades",
+          "max": 2,
+          "choices": [
+            { "key": "sergeant", "name": "Sergeant", "points": 10, "max": 1 },
+            { "key": "banner", "name": "Banner", "points": 15, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reed-archers",
+      "name": "Reed Archers",
+      "points": 75,
+      "tags": ["core"],
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "5-models", "name": "5 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "10-models", "name": "10 models", "points": 70, "max": 1 }
+          ]
+        },
+        {
+          "key": "arrows",
+          "name": "Arrows",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "reed-arrows", "name": "Reed arrows", "points": 0, "max": 1, "default": 1 },
+            { "key": "pitch-arrows", "name": "Pitch arrows", "points": 15, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lock-wardens",
+      "name": "Lock Wardens",
+      "points": 130,
+      "tags": ["elite"],
+      "maxPerArmy": 3,
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "5-models", "name": "5 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "10-models", "name": "10 models", "points": 120, "max": 1 }
+          ]
+        },
+        {
+          "key": "weapon",
+          "name": "Weapon",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "gate-hammers", "name": "Gate hammers", "points": 0, "max": 1, "default": 1 },
+            { "key": "chain-flails", "name": "Chain flails", "points": 10, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "otter-riders",
+      "name": "Otter Riders",
+      "points": 115,
+      "tags": ["elite"],
+      "maxPerArmy": 3,
+      "groups": [
+        {
+          "key": "size",
+          "name": "Unit size",
+          "min": 1,
+          "max": 1,
+          "choices": [
+            { "key": "3-models", "name": "3 models", "points": 0, "max": 1, "default": 1 },
+            { "key": "6-models", "name": "6 models", "points": 110, "max": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ferry-barge",
+      "name": "Ferry Barge",
+      "points": 160,
+      "tags": ["support"],
+      "maxPerArmy": 2,
+      "groups": [
+        {
+          "key": "crew",
+          "name": "Crew",
+          "max": 2,
+          "choices": [
+            {
+              "key": "harpoon-crew",
+              "name": "Harpoon crew",
+              "points": 30,
+              "max": 1,
+              "groups": [
+                {
+                  "key": "harpoon",
+                  "name": "Harpoon",
+                  "min": 1,
+                  "max": 1,
+                  "choices": [
+                    {
+                      "key": "barbed-harpoon",
+                      "name": "Barbed harpoon",
+                      "points": 0,
+                      "max": 1,
+                      "default": 1
+                    },
+                    { "key": "chained-harpoon", "name": "Chained harpoon", "points": 10, "max": 1 }
+                  ]
+                }
+              ]
+            },
+            { "key": "net-crew", "name": "Net crew", "points": 25, "max": 1 },
+            {
+              "key": "lantern-crew",
+              "name": "Lantern crew",
+              "points": 20,
+              "max": 1,
+              "groups": [
+                {
+                  "key": "lantern-oil",
+                  "name": "Lantern oil",
+                  "max": 1,
+                  "choices": [
+                    { "key": "bright-oil", "name": "Bright oil", "points": 5, "max": 1 },
+                    { "key": "smoke-oil", "name": "Smoke oil", "points": 10, "max": 1 }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

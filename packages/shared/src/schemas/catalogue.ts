@@ -35,6 +35,25 @@ const armyLimitSchema = strictObject({
   max: countSchema.optional(),
 });
 
+// Written by hand because choices and groups contain each other. TypeScript cannot export an inferred type
+// like that: other packages would see nested options as "any". The compiler checks these match the schemas.
+export type Choice = {
+  key: string;
+  name: string;
+  points: number;
+  min?: number | undefined;
+  max?: number | undefined;
+  default?: number | undefined;
+  groups?: Group[] | undefined;
+};
+export type Group = {
+  key: string;
+  name: string;
+  min?: number | undefined;
+  max?: number | undefined;
+  choices: Choice[];
+};
+
 /** Something the player can pick, such as "10 models". */
 const choiceSchema = strictObject({
   key: keySchema,
@@ -47,7 +66,7 @@ const choiceSchema = strictObject({
   /** How many are already picked when the unit is added to a list. */
   default: countSchema.optional(),
   /** More options, available only when this choice is picked. */
-  get groups() {
+  get groups(): z.ZodOptional<z.ZodArray<z.ZodType<Group>>> {
     return z.array(groupSchema).optional();
   },
 });
@@ -95,5 +114,3 @@ export const catalogueSchema = strictObject({
 export type Catalogue = z.infer<typeof catalogueSchema>;
 export type ArmyLimit = z.infer<typeof armyLimitSchema>;
 export type Unit = z.infer<typeof unitSchema>;
-export type Group = z.infer<typeof groupSchema>;
-export type Choice = z.infer<typeof choiceSchema>;
