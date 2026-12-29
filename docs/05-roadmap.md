@@ -35,8 +35,8 @@ account needed.
 
 - [x] Catalogue Zod schema in `packages/shared` (see 04 and ADR-0012)
 - [ ] List Zod schema in `packages/shared`
-- [ ] Sample game data (original) as catalogue files, including nested options + seed script that
-      validates them
+- [x] Sample game data (original) as catalogue files in `packages/sample-data`, including nested options
+- [ ] Seed script that validates the sample data and loads it into the database
 - [ ] API: game systems, catalogues (read-only)
 - [ ] Rules engine: points, unit caps, unique units, army limits, nested options
 - [ ] Builder UI: unit browser with search and role filters, roster panel, points bar, inline errors
