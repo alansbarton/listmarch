@@ -16,4 +16,4 @@ export {
   type Unit,
 } from "./schemas/catalogue.js";
 export { healthResponseSchema, type HealthResponse } from "./schemas/health.js";
-export { rosterEntrySchema, type RosterEntry } from "./schemas/roster-entry.js";
+export { rosterSchema, type Roster, type RosterEntry, type Selection } from "./schemas/roster.js";

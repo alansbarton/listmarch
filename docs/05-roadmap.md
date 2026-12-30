@@ -34,7 +34,7 @@ Goal: build, validate and save a list on the device with the sample game data, o
 account needed.
 
 - [x] Catalogue Zod schema in `packages/shared` (see 04 and ADR-0012)
-- [ ] List Zod schema in `packages/shared`
+- [x] List Zod schema in `packages/shared` (`rosterSchema`)
 - [x] Sample game data (original) as catalogue files in `packages/sample-data`, including nested options
 - [ ] Seed script that validates the sample data and loads it into the database
 - [ ] API: game systems, catalogues (read-only)

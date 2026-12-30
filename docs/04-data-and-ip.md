@@ -177,12 +177,16 @@ Examples: "10 models cost 180 points instead of 90" is a `points` effect countin
 
 ### List content
 
-Guest and account lists use the same shape:
+Guest and account lists use the same shape. `rosterSchema` in `packages/shared` is the source of truth:
 
 ```ts
-type RosterContent = {
+type Roster = {
   formatVersion: 1;
-  armySelections: Selection[];
+  name: string;
+  pointsLimit: number;
+  // The data the list was built from
+  catalogue: { gameKey: string; version: string; key: string; name: string };
+  armySelections?: Selection[];            // Phase 2, refused until then
   entries: { id: string; unitKey: string; name: string; points: number; selections: Selection[] }[];
 };
 
@@ -196,10 +200,15 @@ type Selection = {
 };
 ```
 
+The schema only checks that a list is well formed. A list that breaks the game's rules can still be saved,
+so nobody loses unfinished work, and the rules engine reports what is wrong. Unknown fields are refused, as
+in catalogues. Entry ids must differ, and an option appears once in its place, with a `quantity` of 1 or
+more. Options that were not picked are left out.
+
 Names and points are copied in when the list is saved, so a shared list displays without its catalogue.
-An entry's `points` is its total. A selection's `points` is for its whole `quantity`, and is already
-included in the entry's total. For built-in lists, the server recalculates points instead of trusting
-the browser. Array order is the order of units in the list.
+An entry's `points` is its total. A selection's `points` is for its whole `quantity`, without the
+selections inside it, and is already included in the entry's total. For built-in lists, the server
+recalculates points instead of trusting the browser. Array order is the order of units in the list.
 
 **Data versions.** Each version has its own catalogues, so a points update never changes a saved list.
 `key` is a stable name, such as `river-guard`, that stays the same across versions. When a newer version
