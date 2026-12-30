@@ -7,10 +7,10 @@ package. See [ADR-0004](../../docs/adr/0004-shared-schemas-and-rules-engine.md).
 - `src/rules/`: game rules, as pure functions
 
 ```ts
-import { calculateTotalPoints, rosterEntrySchema } from "@listmarch/shared";
+import { calculateTotalPoints, rosterSchema } from "@listmarch/shared";
 
-const entries = rosterEntrySchema.array().parse(untrustedData);
-const total = calculateTotalPoints(entries);
+const roster = rosterSchema.parse(untrustedData);
+const total = calculateTotalPoints(roster.entries);
 ```
 
 Code here must run in browsers, Node.js and React Native, so it cannot use features found in only one of

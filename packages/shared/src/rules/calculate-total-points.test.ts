@@ -12,8 +12,8 @@ describe("calculateTotalPoints", () => {
   });
 
   it("counts each copy of the same unit", () => {
-    const riverGuard = { id: "entry-1", unitKey: "river-guard", name: "River Guard", points: 90 };
+    const guard = { points: 90 };
 
-    expect(calculateTotalPoints([riverGuard, { ...riverGuard, id: "entry-2" }])).toBe(180);
+    expect(calculateTotalPoints([guard, guard])).toBe(180);
   });
 });
