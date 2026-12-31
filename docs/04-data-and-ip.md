@@ -210,6 +210,9 @@ An entry's `points` is its total. A selection's `points` is for its whole `quant
 selections inside it, and is already included in the entry's total. For built-in lists, the server
 recalculates points instead of trusting the browser. Array order is the order of units in the list.
 
+A nested selection's `quantity` is the total picked, so it is not multiplied by the quantity of the option
+it is inside.
+
 **Data versions.** Each version has its own catalogues, so a points update never changes a saved list.
 `key` is a stable name, such as `river-guard`, that stays the same across versions. When a newer version
 exists, the user can choose to update a list: units and options are matched by `key`, and the user sees
@@ -234,6 +237,9 @@ Phase 2, needed for imported data:
 
 Each issue carries `severity`, `code`, a plain-language `message`, and the `entryIds` it relates to, so
 the UI can highlight exactly what to fix. Rules live in the data, not in code written for one game.
+
+A unit or option that is not in the catalogue stays in the list, keeps its saved points and is reported as
+an error. Nothing disappears and the total is never wrong without a warning.
 
 **Never guess "legal".** If a list uses anything marked `unchecked`, it shows "Not fully checked" instead
 of "Legal", and says whether points or limits are affected. The engine does the same for effects it does
