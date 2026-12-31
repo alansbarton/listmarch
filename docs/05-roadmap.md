@@ -38,7 +38,8 @@ account needed.
 - [x] Sample game data (original) as catalogue files in `packages/sample-data`, including nested options
 - [ ] Seed script that validates the sample data and loads it into the database
 - [ ] API: game systems, catalogues (read-only)
-- [ ] Rules engine: points, unit caps, unique units, army limits, nested options
+- [x] Rules engine: points, including nested options
+- [ ] Rules engine: points limit, unit caps, unique units, army limits, option limits
 - [ ] Builder UI: unit browser with search and role filters, roster panel, points bar, inline errors
 - [ ] Guest mode: save, open and delete lists in browser storage
 - [ ] Reorder units in a list
