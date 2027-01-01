@@ -241,6 +241,10 @@ the UI can highlight exactly what to fix. Rules live in the data, not in code wr
 A unit or option that is not in the catalogue stays in the list, keeps its saved points and is reported as
 an error. Nothing disappears and the total is never wrong without a warning.
 
+A limit that is not met yet, such as "at least 1 Leader", is an error from the start, even in an empty list,
+because the list is not legal. It has its own `code`, so the builder can show it more gently than a limit
+that is exceeded.
+
 **Never guess "legal".** If a list uses anything marked `unchecked`, it shows "Not fully checked" instead
 of "Legal", and says whether points or limits are affected. The engine does the same for effects it does
 not support yet.
